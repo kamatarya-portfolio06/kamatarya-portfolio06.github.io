@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arya Kamat — Gameplay/Software Programmer</title>
+<meta name="description" content="Portfolio of Arya Kamat, Gameplay/Software Programmer: AI-integrated software in Python and TypeScript, and games in Unity and Unreal Engine 5.">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav aria-label="Main">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="brand-block">
+        <span class="name">ARYA KAMAT</span>
+        <span class="brand">Gameplay/Software Programmer</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="index.html#projects">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
+        <ul id="works-menu" class="menu">
+          <li><a href="game-projects.html">Game Projects</a></li>
+          <li><a href="software-projects.html">Software Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h1>Gameplay/Software Programmer</h1>
+    <p class="lede">Senior at the University of Central Florida, studying Digital Media: Game Design with a minor in
+    Computer Science. I've built AI features for a full-stack web app as a software engineering intern, and I program
+    enemy AI, game systems and tools in Unity and Unreal Engine 5.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="AryaKamat_Resume_Gameplay-Software.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/arya-kamat-b01066371/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="mailto:aryakamat1285@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Featured projects</h2>
+      <p>One solo software project and two team games, all in active development. Each page covers what I built and how it works.</p>
+    </div>
+    <div class="project-grid three">
+
+      <div class="project-card">
+        <div class="project-thumb flow">
+          <div class="flow-steps">
+            <div><b>find_jobs.py</b><span>find</span></div>
+            <div><b>track.py</b><span>score</span></div>
+            <div><b>tailor.py</b><span>write</span></div>
+            <div><b>apply.py</b><span>fill</span></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Job Application Auto-Bot</h3>
+          <p>Python tool that finds internships, writes a tailored resume and cover letter for each, and fills in the application form. A fact-checker flags any AI-written claim my profile doesn’t support, and I review and submit every application myself.</p>
+          <div class="meta-row">Python · Claude API · Playwright · SQLite · Dec 2026 – Present</div>
+          <a class="view-link" href="auto-bot.html">View project →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb logo"><img src="dof-media/dof-logo.png" alt="Fated Agents team logo for Deserter of Fate."></div>
+        <div class="project-body">
+          <h3>Deserter of Fate</h3>
+          <p>Third-person action game where players chain combos and switch abilities to fight waves of enemies and a boss. I program the enemy and boss AI, player movement and weapon switching.</p>
+          <div class="meta-row">Unreal Engine 5 · Programmer · Fated Agents, 9 people · Sept 2026 – Present</div>
+          <a class="view-link" href="deserter-of-fate.html">View project →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb logo"><img src="aa-media/aa-logo.jpg" alt="Alien Apartments logo, developed by Area52."></div>
+        <div class="project-body">
+          <h3>Alien Apartments</h3>
+          <p>Mobile game where players breed, house and care for aliens aboard a space station. I lead programming, wrote the technical design document, and built the trait inheritance system and the team’s editor tools.</p>
+          <div class="meta-row">Unity · C# · Lead Programmer · Area52, 10 people · Sept 2026 – Present</div>
+          <a class="view-link" href="alien-apartments.html">View project →</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="work-teaser">
+      <div>
+        <h3>Additional works</h3>
+        <p>Three more team games, plus software projects in C and C#.</p>
+      </div>
+      <div class="hero-links">
+        <a class="btn ghost" href="game-projects.html">Game Projects</a>
+        <a class="btn ghost" href="software-projects.html">Software Projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="section-head"><h2>Experience</h2></div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <h3>Software Engineering Intern, Lakeworth Digital</h3>
+        <span class="dates">May 2026 – Aug 2026</span>
+      </div>
+      <div class="meta-row">CAM Studio</div>
+      <p class="summary">AI web app that reads borrowers’ financial statements and drafts Credit Approval Memos (CAMs),
+      designed to cut the hours analysts spend on loan underwriting by 50%.</p>
+      <ul>
+          <li>Built an AI chat in React, TypeScript and NestJS so underwriters can question and revise the AI’s financial analysis, instead of accepting one fixed draft</li>
+          <li>Fixed a bug that silently erased memo sections during edits by designing a structured JSON response for Gemini, so changing one section keeps the rest</li>
+          <li>Kept long chats within API limits by capping history at 16 turns and using one AI call per message</li>
+        </ul>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>NestJS</li><li>REST APIs</li><li>Gemini API</li><li>JSON Schema</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>Languages</h4>
+        <ul><li>C#</li><li>C</li><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li></ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Frameworks &amp; Engines</h4>
+        <ul><li>React</li><li>NestJS</li><li>Unity</li><li>Unreal Engine 5</li><li>Blueprints</li></ul>
+      </div>
+      <div class="skill-cat">
+        <h4>AI</h4>
+        <ul><li>Gemini API</li><li>Claude API</li><li>Claude Code</li><li>Structured Output</li><li>Behavior Trees</li></ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Software</h4>
+        <ul><li>REST APIs</li><li>SQLite</li><li>Data Structures</li><li>Object-Oriented Design</li><li>Design Patterns</li><li>Git / GitHub</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

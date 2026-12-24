@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Application Auto-Bot — Arya Kamat</title>
+<meta name="description" content="A Python pipeline that finds internships, tailors resumes with Claude, fact-checks them and fills in applications for review.">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav aria-label="Main">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="brand-block">
+        <span class="name">ARYA KAMAT</span>
+        <span class="brand">Gameplay/Software Programmer</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects" class="active">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
+        <ul id="works-menu" class="menu">
+          <li><a href="game-projects.html">Game Projects</a></li>
+          <li><a href="software-projects.html">Software Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker wip">In active use and development</div>
+    <h1>Job Application Auto-Bot</h1>
+    <p class="lede">A Python pipeline that handles the repetitive parts of applying to internships. I still check
+    every application and click Submit myself.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <div class="context-grid">
+      <div class="context-item"><div class="label">Language</div><div class="value">Python</div></div>
+      <div class="context-item"><div class="label">Built with</div><div class="value">Claude API, Playwright, SQLite</div></div>
+      <div class="context-item"><div class="label">Duration</div><div class="value">Dec 2026 – Present</div></div>
+      <div class="context-item"><div class="label">My Role</div><div class="value">Solo developer</div></div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn primary" href="https://github.com/aryak-software-portfolio/job-application-auto-bot" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+
+    <div class="narrative">
+      <h2>Overview</h2>
+      <div class="narrative-block">
+        <p>Applying well means rewriting a resume for each role, then typing the same details into another form.
+        The bot does that work from one file, <code>profile.json</code>, which holds my real experience. It can
+        pick from that file and reword it, but it isn't allowed to add to it.</p>
+        <p>I developed it with AI-assisted coding, using Claude.</p>
+      </div>
+      <h2>How it works</h2>
+    </div>
+
+    <ol class="pipeline">
+      <li><strong>Find</strong><span>Reads company job boards through the Greenhouse, Lever and Ashby APIs, plus job-alert emails. Can run on a schedule.</span><code>find_jobs.py</code></li>
+      <li><strong>Score and track</strong><span>Rates each posting from 0 to 100 for fit and records its status and history in SQLite.</span><code>track.py</code></li>
+      <li><strong>Tailor and check</strong><span>Writes a one-page resume, cover letter and answers, then checks them against the profile.</span><code>tailor.py</code></li>
+      <li><strong>Fill and stop</strong><span>Fills in the form in a visible browser, highlights anything uncertain, and stops before Submit.</span><code>apply.py</code></li>
+    </ol>
+    <p class="media-caption">Each step is its own command, so I can stop and review between them.</p>
+
+    <div class="narrative">
+      <h2>Design decisions</h2>
+      <div class="narrative-block">
+        <div class="contrib-item">
+          <h3>A smaller model reads, a larger one writes</h3>
+          <p>Claude Haiku pulls the company, required skills and application questions out of a posting. Claude Opus
+          does the writing. Both must answer in a fixed JSON schema, so the program reads named fields instead of
+          searching through free text.</p>
+        </div>
+        <div class="contrib-item">
+          <h3>Checking the AI with ordinary code</h3>
+          <p>Every resume bullet has to name the profile entry it came from. A separate checker, which makes no AI
+          calls, then looks for bullets with no real source, skills and numbers that don't appear in the profile, and
+          leftover placeholder text. Anything it finds goes into a review file for me to read.</p>
+        </div>
+        <div class="contrib-item">
+          <h3>Location never affects the fit score</h3>
+          <p>I consider internships anywhere, so location fields are removed from the profile before it is sent for scoring.
+          Leaving the data out is more dependable than only asking the model to ignore it.</p>
+        </div>
+        <div class="contrib-item">
+          <h3>A person always submits</h3>
+          <p>No code in the project clicks a Submit button. Some sites, such as Lever, reject applications from an
+          automated browser. For those, the bot prepares a sheet of answers to copy and I fill in the form myself.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:22px; font-weight:800; margin:0 0 14px;">From the code: factcheck.py</h2>
+    <div class="code-block">
+<pre><span class="c1"># 3. Words from the posting that show up in your materials but not in your profile.</span>
+<span class="c1">#    On the resume that would be a claim, so it is a stronger warning. In the cover</span>
+<span class="c1">#    letter or answers it is often fine ("I'm eager to learn Perforce"), so just a check.</span>
+terms = analysis.get("must_have_skills", []) + analysis.get("nice_to_have_skills", []) + analysis.get("keywords", [])
+mentioned = []
+for term in sorted(set(t.strip() for t in terms if t.strip())):
+    if _contains(profile_text, term):
+        continue
+    if _contains(resume_text, term):
+        warnings.append(f"RESUME says \"{term}\" (from the posting), but profile.json never does. Change it unless it is true.")
+    elif _contains(other_text, term):
+        mentioned.append(term)
+if mentioned:
+    warnings.append("Quick check: the cover letter or answers use these words from the posting that are not in "
+                    "your profile: " + ", ".join(mentioned) + ". Fine when they describe the job; "
+                    "make sure none reads as a skill you claim.")
+
+<span class="c1"># 4. Numbers that came from nowhere.</span>
+allowed = profile_text + " " + posting.lower()
+for number in sorted(set(NUMBER.findall(written))):
+    if number.lower() not in allowed:
+        warnings.append(f"Uses the number \"{number}\", which is not in profile.json or the posting.")</pre>
+    </div>
+    <p class="code-caption">Two of the checker's five tests: words copied from the posting that my profile doesn't
+    support, and numbers that came from nowhere.</p>
+
+    <div class="project-nav-footer">
+      <a href="index.html#projects">← Featured projects</a>
+      <a href="deserter-of-fate.html">Deserter of Fate →</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

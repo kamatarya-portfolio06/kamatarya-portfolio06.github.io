@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alien Apartments — Arya Kamat</title>
+<meta name="description" content="Project page for Alien Apartments, a cozy mobile creature-breeding sim built in Unity. Lead Programmer: technical direction, Technical Design Document, breeding/personality/economy systems, and the save system.">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav aria-label="Main">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="brand-block">
+        <span class="name">ARYA KAMAT</span>
+        <span class="brand">Gameplay/Software Programmer</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects" class="active">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
+        <ul id="works-menu" class="menu">
+          <li><a href="game-projects.html">Game Projects</a></li>
+          <li><a href="software-projects.html">Software Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker wip">Work in progress</div>
+    <h1>Alien Apartments</h1>
+    <p class="lede">A cozy mobile creature-breeding sim built in Unity (C#), where players discover, breed, and care
+    for aliens aboard a space station. I'm the Lead Programmer on a 10-person cross-functional student team.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <div class="hero-media">
+      <video controls preload="metadata" poster="aa-media/aa-trailer-poster.jpg">
+        <source src="aa-media/aa-trailer.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="media-caption">Team gameplay trailer, captured from the current Android build: breeding, apartment
+    decorating, and exploration back to back.</p>
+
+    <div class="context-grid">
+      <div class="context-item"><div class="label">Engine</div><div class="value">Unity (C#)</div></div>
+      <div class="context-item"><div class="label">Team</div><div class="value">Area52 (10 people)</div></div>
+      <div class="context-item"><div class="label">Duration</div><div class="value">Sept 2026 – Present</div></div>
+      <div class="context-item"><div class="label">My Role</div><div class="value">Lead Programmer</div></div>
+    </div>
+
+    <div class="narrative">
+      <h2>Project Overview</h2>
+      <div class="narrative-block">
+        <p>Alien Apartments is an idle wait-and-return sim. Players discover, breed, and care for aliens, housing
+        them in customizable apartments aboard a space station. Breeding combines two aliens into a new species
+        with inherited traits over a real-world timer, happy aliens earn coins passively, and players send aliens
+        on timed expeditions for collectible artifacts. It mixes a 2D character/UI layer with 3D apartment
+        environments on a hybrid Universal Render Pipeline, built and tested through weekly internal Android builds.
+        As Lead Programmer on a 10-person cross-functional team, I own the project's technical foundation: the
+        Technical Design Document, the architecture and conventions, and most of the gameplay systems below.</p>
+      </div>
+
+      <h2>My Contributions</h2>
+      <div class="narrative-block">
+
+        <div class="contrib-item">
+          <h3>Architecture &amp; custom editor tooling</h3>
+          <p>I wrote the project's Technical Design Document at kickoff and have kept it current as systems got
+          built: PascalCase conventions, a documented folder structure, a lightweight singleton pattern
+          (<code>ClassName.main</code>) for systems that exist once per scene, and data kept separate from what's on
+          screen everywhere I could manage it (<code>AlienRoster</code> is the single source of truth for every
+          alien, and the UI only redraws when it fires <code>onChanged</code>). Since a breeding pair can have
+          dozens of possible babies, I built a custom Unity editor tool (Combo Sheet Editor) that slices an artist's
+          sprite sheet into individual baby sprites and generates each one's data automatically, later extended into
+          a Mix Sheet tool, a Personality Setup Tool, and a Save System testing menu.</p>
+        </div>
+
+        <div class="contrib-item">
+          <h3>Breeding &amp; trait inheritance</h3>
+          <p>The player picks two owned aliens, both are marked away for a timer, and the resulting egg is chosen
+          the moment it finishes. Each alien has 5 independent trait slots (body, antenna, legs, eyes, mouth); for
+          each slot, the baby's trait is a weighted random pick between the two parents, where rarer traits are less
+          likely to pass on. A baby's overall chance is the product of its 5 slot chances, renormalized across every
+          combination with finished art.</p>
+          <div class="trait-diagram">
+            <div class="trait-card"><div class="t-name">Body</div>
+              <div class="trait-bar"><span class="a" style="width:70%"></span><span class="b" style="width:30%"></span></div>
+              <div class="t-note">Parent A (common) vs Parent B (rare)</div></div>
+            <div class="trait-card"><div class="t-name">Antenna</div>
+              <div class="trait-bar"><span class="a" style="width:50%"></span><span class="b" style="width:50%"></span></div>
+              <div class="t-note">Same rarity on both, a 50/50 contest</div></div>
+            <div class="trait-card"><div class="t-name">Legs</div>
+              <div class="trait-bar"><span class="a" style="width:100%"></span></div>
+              <div class="t-note">Identical trait on both, guaranteed</div></div>
+            <div class="trait-card"><div class="t-name">Eyes</div>
+              <div class="trait-bar"><span class="a" style="width:38%"></span><span class="b" style="width:62%"></span></div>
+              <div class="t-note">Parent A (rare) vs Parent B (common)</div></div>
+            <div class="trait-card"><div class="t-name">Mouth</div>
+              <div class="trait-bar"><span class="a" style="width:80%"></span><span class="b" style="width:20%"></span></div>
+              <div class="t-note">Parent A (common) vs Parent B (ultra-rare)</div></div>
+          </div>
+          <div class="trait-summary">
+            <strong>5 independent contests multiply together</strong> into one baby's overall chance. A baby stores
+            which original alien each trait came from rather than its own rarities, so babies can breed with other
+            babies using the exact same math.
+          </div>
+          <div class="inline-media">
+            <img src="aa-media/aa-breeding.jpg" alt="The Breeding Room screen, showing two selected parent aliens and a Breed button on a spaceship console.">
+            <p class="media-caption">The Breeding Room. The timer scales with the resulting rarity (30/60/90 minutes
+            for Common/Rare/Ultra Rare), loaded additively on top of the apartments so it keeps running while the
+            player is elsewhere decorating.</p>
+          </div>
+        </div>
+
+        <div class="contrib-item">
+          <h3>Personality, mood &amp; the Alien File</h3>
+          <p>Personality is derived automatically from an alien's eyes and mouth traits, looked up against a
+          36-combination compatibility table, so every bred baby gets one with no manual setup. Mood is computed on
+          demand from a majority vote among an alien's roommates' personalities (strong majority liked gives Happy,
+          strong majority disliked gives Angry, a tie gives Neutral, alone gives Sad), and directly scales the
+          alien's passive coin-drop rate. Every field reads live off the shared roster and mood system, so a rename
+          or a room move shows up everywhere at once.</p>
+          <div class="inline-media">
+            <img src="aa-media/aa-alienfile.jpg" alt="The Alien File popup for an alien named Bloobus, showing its personality, compatibility, parents, apartment, and emotion status.">
+            <p class="media-caption">The Alien File: a tap-to-inspect popup reading live off the same roster data as
+            everywhere else in the game.</p>
+          </div>
+        </div>
+
+        <div class="contrib-item">
+          <h3>Care, economy &amp; exploration</h3>
+          <p>Aliens get hungry over time and are fed with coins; coins drop passively into per-room chests that fund
+          new rooms, aliens, and furniture; players send an alien exploring for one of five collectible artifacts on
+          a rarity-scaled timer; and furniture can be tapped to add, move, or replace, validated against each room's
+          measured floor bounds. I designed the offline-progress rules around this loop: chests keep filling and
+          hunger keeps draining (capped at Sad) while the app is closed, eggs hatch on their own timer regardless,
+          but explorers and finished breeding wait for the player to physically return, so the idle loop still has
+          a "coming back to a surprise" feeling. The save system autosaves on a fixed interval and again whenever
+          the app backgrounds or closes.</p>
+          <div class="inline-media">
+            <img src="aa-media/aa-furniture.jpg" alt="Furniture editing mode, showing a move gizmo over a shelf with directional drag and rotate handles.">
+            <p class="media-caption">Furniture move mode: a gizmo that slides a piece along the floor and snaps it
+            back if the drop spot is invalid.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <h2 style="font-size:22px; font-weight:800; margin:0 0 14px;">Real code: BreedingOdds.cs</h2>
+    <div class="code-block">
+<pre><span class="c1">// BreedingOdds.cs: works out which baby two parents can have, and how likely each one is.</span>
+<span class="c1">// This is the real script from the project, unedited.</span>
+
+[System.Serializable]
+public class RarityWeights {
+    public float common = 50f;
+    public float rare = 30f;
+    public float ultraRare = 20f;
+
+    public float Get(TraitRarity rarity) {
+        switch (rarity) {
+            case TraitRarity.Common: return common;
+            case TraitRarity.Rare: return rare;
+            default: return ultraRare;
+        }
+    }
+}
+
+public struct BabyChance {
+    public AlienSpecies species;
+    public float chance; <span class="c1">// 0 to 1</span>
+}
+
+public static class BreedingOdds {
+    private static readonly TraitSlot[] Slots =
+        { TraitSlot.Body, TraitSlot.Antenna, TraitSlot.Legs, TraitSlot.Eyes, TraitSlot.Mouth };
+
+    <span class="c1">// Every baby these two parents can have, most likely first, chances adding to 1</span>
+    public static List&lt;BabyChance&gt; Calculate(AlienSpecies parentA, AlienSpecies parentB,
+        IEnumerable&lt;AlienSpecies&gt; allSpecies, RarityWeights weights) {
+        List&lt;BabyChance&gt; result = new List&lt;BabyChance&gt;();
+        if (parentA == null || parentB == null || allSpecies == null) return result;
+
+        HashSet&lt;string&gt; seen = new HashSet&lt;string&gt;();
+        float total = 0f;
+
+        foreach (AlienSpecies candidate in allSpecies) {
+            if (candidate == null) continue;
+
+            <span class="c1">// Two files with the exact same traits count once (the first one listed wins)</span>
+            string signature = Signature(candidate);
+            if (seen.Contains(signature)) continue;
+
+            float chance = 1f;
+            foreach (TraitSlot slot in Slots) {
+                chance *= TraitChance(parentA, parentB, slot, candidate.TraitOrigin(slot), weights);
+                if (chance &lt;= 0f) break;
+            }
+
+            if (chance > 0f) {
+                seen.Add(signature);
+                result.Add(new BabyChance { species = candidate, chance = chance });
+                total += chance;
+            }
+        }
+
+        <span class="c1">// Scale so the drawn babies add up to 100%</span>
+        for (int i = 0; i &lt; result.Count; i++) {
+            BabyChance entry = result[i];
+            entry.chance /= total;
+            result[i] = entry;
+        }
+
+        result.Sort((x, y) => y.chance.CompareTo(x.chance));
+        return result;
+    }
+
+    <span class="c1">// The chance the baby's trait in this slot comes from the given original alien</span>
+    private static float TraitChance(AlienSpecies parentA, AlienSpecies parentB, TraitSlot slot,
+        AlienSpecies wanted, RarityWeights weights) {
+        AlienSpecies fromA = parentA.TraitOrigin(slot);
+        AlienSpecies fromB = parentB.TraitOrigin(slot);
+
+        float weightA = weights.Get(parentA.RarityOf(slot));
+        float weightB = weights.Get(parentB.RarityOf(slot));
+        float sum = weightA + weightB;
+        if (sum &lt;= 0f) { weightA = weightB = 1f; sum = 2f; }
+
+        float chance = 0f;
+        if (wanted == fromA) chance += weightA / sum;
+        if (wanted == fromB) chance += weightB / sum; <span class="c1">// same trait on both parents = guaranteed</span>
+        return chance;
+    }
+
+    <span class="c1">// Picks one baby using the chances - returns null if there's nothing to pick.</span>
+    public static AlienSpecies Roll(List&lt;BabyChance&gt; odds) {
+        if (odds == null || odds.Count == 0) return null;
+        float roll = Random.value;
+        float running = 0f;
+        foreach (BabyChance entry in odds) {
+            running += entry.chance;
+            if (roll &lt;= running) return entry.species;
+        }
+        return odds[odds.Count - 1].species;
+    }
+}</pre>
+    </div>
+    <p class="code-caption">The actual breeding-odds script from the project, shown in full, the piece of code the
+    trait-inheritance explanation above is describing.</p>
+
+    <div class="reflection">
+      <h2>Reflection</h2>
+      <p>Writing the TDD before most systems existed, then keeping it updated as the game grew past it, taught me
+      that a design document is only useful if it stays a living one. Building the save system taught me that
+      persistence isn't a storage problem, it's a product-decision problem: the hard part was deciding what a
+      player should see when they reopen the app, not writing JSON to disk. Leading a 10-person cross-functional
+      team also meant conventions and tooling had to work for artists and designers too, which is why so much of
+      what I built exists to let the art and design side add content without needing me to touch code each time.</p>
+    </div>
+
+    <div class="project-nav-footer">
+      <a href="deserter-of-fate.html">← Deserter of Fate</a>
+      <a href="index.html#projects">Featured projects →</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

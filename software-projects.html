@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Projects — Arya Kamat</title>
+<meta name="description" content="Solo software projects by Arya Kamat in C# and C, with code, videos and builds.">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav aria-label="Main">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="brand-block">
+        <span class="name">ARYA KAMAT</span>
+        <span class="brand">Gameplay/Software Programmer</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button active" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
+        <ul id="works-menu" class="menu">
+          <li><a href="game-projects.html">Game Projects</a></li>
+          <li><a href="software-projects.html" class="active">Software Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker">Additional works</div>
+    <h1>Software Projects</h1>
+    <p class="lede">Solo projects in C# and C that I built from start to finish, newest first.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <article class="work has-media">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>Live Weather Scene</h2>
+          <span class="dates">Nov 2026</span>
+        </div>
+        <div class="meta-row">Developer · Solo</div>
+        <p class="summary">Unity (C#) scene that changes its sky, lighting and on-screen info to match the live weather in 5 cities.</p>
+        <p>Picking a city calls the OpenWeatherMap API. The JSON response sets the sky, the sun’s angle, brightness and color, and a label with the temperature and local time.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Connected a weather REST API and ignored late responses, so the scene always shows the chosen city</li>
+          <li>Eliminated duplicate image downloads by caching results and sharing requests already in progress</li>
+          <li>Sent PlayFab analytics events for each city viewed, holding them until login finishes so none are lost</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>Unity</li><li>REST APIs</li><li>JSON</li><li>PlayFab</li></ul>
+        <div class="btn-row card-links"><a class="btn ghost" href="https://github.com/aryak-software-portfolio/live-weather-scene" target="_blank" rel="noopener">Code</a></div>
+      </div>
+      <div class="work-media">
+        <video controls muted playsinline preload="none" poster="media/weather-poster.jpg">
+          <source src="media/weather-demo.mp4" type="video/mp4">
+        </video>
+        <p class="media-caption">Switching between the five cities. No sound.</p>
+      </div>
+    </article>
+
+    <article class="work has-media">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>Carnival Shooter</h2>
+          <span class="dates">Oct 2026 – Nov 2026</span>
+        </div>
+        <div class="meta-row">Developer · Solo</div>
+        <p class="summary">Carnival duck-shooting game built in Unity (C#) to apply design patterns and save-and-load systems.</p>
+        <p>Ducks cross three shelves, and each type has its own size, speed and point value. Players can save or load at any time, and every duck returns to where it was.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Reused a pool of 20 bullets instead of creating one per shot, avoiding repeated object creation</li>
+          <li>Built a save system around one C# interface, so new object types can be saved without changing it</li>
+          <li>Applied the Builder pattern so every duck type is assembled from one prefab and its own data file</li>
+          <li>Separated scoring from targets with the Observer pattern, so either can change without the other</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>Unity</li><li>Design Patterns</li><li>JSON</li></ul>
+        <div class="btn-row card-links"><a class="btn ghost" href="https://github.com/aryak-software-portfolio/carnival-shooter" target="_blank" rel="noopener">Code and Windows build</a></div>
+      </div>
+      <div class="work-media">
+        <video controls muted playsinline preload="none" poster="media/carnival-poster.jpg">
+          <source src="media/carnival-gameplay.mp4" type="video/mp4">
+        </video>
+        <p class="media-caption">Gameplay, including saving and loading. No sound. Art: <a href="https://kenney.nl/assets/shooting-gallery" target="_blank" rel="noopener">Kenney</a> (CC0).</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>Music Streaming System</h2>
+          <span class="dates">May 2026 – Jul 2026</span>
+        </div>
+        <div class="meta-row">Developer · Solo</div>
+        <p class="summary">Music app in C that stores, searches and ranks songs, built to apply data structures and memory management.</p>
+        <p>Songs are kept in a tree sorted by title for quick search and in a heap with the most popular song on top. Each song remembers its place in the heap, so a new play updates its rank without searching for it.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Built a self-balancing AVL tree for song search, cutting tree height from 1,999 to 10 for 2,000 songs</li>
+          <li>Built a max-heap that keeps trending songs ranked as plays are added, without re-sorting the list</li>
+          <li>Built linked-list playlists and a recently played stack that grow as songs are added</li>
+          <li>Managed all memory by hand in C and checked it with Valgrind, finding no leaks</li>
+        </ul>
+        <ul class="tags"><li>C</li><li>Data Structures</li><li>Algorithms</li><li>Memory Management</li><li>Valgrind</li></ul>
+        <div class="btn-row card-links"><a class="btn ghost" href="https://github.com/aryak-software-portfolio/music-streaming-system" target="_blank" rel="noopener">Code</a></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>Game Studio Simulator</h2>
+          <span class="dates">Mar 2026 – Apr 2026</span>
+        </div>
+        <div class="meta-row">Developer · Solo</div>
+        <p class="summary">Idle game built in Unity (C#) where players grow a game studio from indie developer to AAA.</p>
+        <p>Players develop games for revenue, then hire developers who earn it for them. The studio grows through four tiers that multiply income, and relaunching it trades all progress for a permanent bonus.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Built income and upgrade systems on abstract classes, so new generators reuse the same code</li>
+          <li>Loaded upgrades from XML and saved progress as JSON, using default data if a file fails to load</li>
+          <li>Connected the UI, studio tiers and unlocks with C# events, so each updates when a resource changes</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>Unity</li><li>Object-Oriented Design</li><li>XML</li><li>JSON</li></ul>
+        <div class="btn-row card-links"><a class="btn ghost" href="https://github.com/aryak-software-portfolio/game-studio-simulator" target="_blank" rel="noopener">Code and Windows build</a><a class="btn ghost" href="https://youtu.be/mldSsA7r25c" target="_blank" rel="noopener">Gameplay video</a></div>
+      </div>
+    </article>
+
+    <div class="project-nav-footer">
+      <a href="index.html#projects">← Featured projects</a>
+      <a href="game-projects.html">Game Projects →</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

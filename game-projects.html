@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Projects — Arya Kamat</title>
+<meta name="description" content="Team games by Arya Kamat in Unity and Unreal Engine 5: Tides of Judgement, Candy Cannibals and CitraDuck.">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav aria-label="Main">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="brand-block">
+        <span class="name">ARYA KAMAT</span>
+        <span class="brand">Gameplay/Software Programmer</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button active" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
+        <ul id="works-menu" class="menu">
+          <li><a href="game-projects.html" class="active">Game Projects</a></li>
+          <li><a href="software-projects.html">Software Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker">Additional works</div>
+    <h1>Game Projects</h1>
+    <p class="lede">Student team games from the University of Central Florida, newest first. The bullets cover my part of each one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <article class="work">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>Tides of Judgement</h2>
+          <span class="dates">Mar 2026 – May 2026</span>
+        </div>
+        <div class="meta-row">Programmer · Team Midknights</div>
+        <p class="summary">Action game built in Unity (C#) by a student team, where players face guards using combat and time powers.</p>
+        <p>Players can chain attacks into combos, slow time, or rewind it. I worked on both sides of that fight: the guards, and the player’s abilities and animations.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Built NavMesh guard AI that switches animation states, so each guard’s look matches its behavior</li>
+          <li>Programmed time rewind and time slow abilities, giving players new ways to handle combat</li>
+          <li>Built a player animation state machine that chains attacks into combos</li>
+        </ul>
+        <ul class="tags"><li>Unity</li><li>C#</li><li>NavMesh</li><li>AI Programming</li><li>Animation State Machines</li></ul>
+        
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>Candy Cannibals</h2>
+          <span class="dates">Feb 2026 – Mar 2026</span>
+        </div>
+        <div class="meta-row">Programmer · Team Gumdrop</div>
+        <p class="summary">Stealth game built in Unreal Engine 5 by a student team, where players sneak out of a house of candy horrors.</p>
+        <p>Players collect keys while gingerbread guards patrol the hallways. Holding up a gingerbread mask hides the player, but they can’t move while wearing it, so hiding costs them time.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Built guard AI that patrols waypoints, detects the player and gives chase</li>
+          <li>Programmed a mask stealth mechanic that lets players slip past the guards</li>
+          <li>Built gameplay and menu screens that work with both mouse and gamepad</li>
+        </ul>
+        <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li><li>AI Programming</li><li>UI Programming</li></ul>
+        <div class="btn-row card-links"><a class="btn ghost" href="https://doodlebin5.itch.io/candy-cannibals" target="_blank" rel="noopener">Play on itch.io (Windows)</a></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-text">
+        <div class="exp-top">
+          <h2>CitraDuck</h2>
+          <span class="dates">Jan 2026 – Feb 2026</span>
+        </div>
+        <div class="meta-row">Programmer · Team Celery</div>
+        <p class="summary">UCF-themed take on Duck Hunt built in Unity (C#) by a student team, with two levels of three rounds each.</p>
+        <p>Each round sends out 10 targets, with three shots for each one. Ducks fly faster every round in level one, and Citronauts shrink every round in level two. Five misses end the level.</p>
+        <h3>What I built</h3>
+        <ul>
+          <li>Programmed the core shooting in C# around one shared interface, so both levels reuse the same code</li>
+          <li>Built rounds and levels that get harder as the player advances</li>
+          <li>Scripted scene and cutscene transitions with matching audio</li>
+        </ul>
+        <ul class="tags"><li>Unity</li><li>C#</li><li>Interfaces</li><li>Gameplay Programming</li></ul>
+        <div class="btn-row card-links"><a class="btn ghost" href="https://whimsywallflower.itch.io/citraduck" target="_blank" rel="noopener">Play on itch.io (browser)</a></div>
+      </div>
+    </article>
+
+    <div class="project-nav-footer">
+      <a href="index.html#projects">← Featured projects</a>
+      <a href="software-projects.html">Software Projects →</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

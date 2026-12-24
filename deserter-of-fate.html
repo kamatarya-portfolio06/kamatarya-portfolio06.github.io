@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deserter of Fate — Arya Kamat</title>
+<meta name="description" content="Project page for Deserter of Fate, a third-person hack-and-slash built in Unreal Engine 5. Programmer: player movement, combat AI, weapon switching.">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav aria-label="Main">
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+      <div class="brand-block">
+        <span class="name">ARYA KAMAT</span>
+        <span class="brand">Gameplay/Software Programmer</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects" class="active">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
+        <ul id="works-menu" class="menu">
+          <li><a href="game-projects.html">Game Projects</a></li>
+          <li><a href="software-projects.html">Software Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker wip">Work in progress</div>
+    <h1>Deserter of Fate</h1>
+    <p class="lede">A third-person action hack-and-slash built in Unreal Engine 5 for a university game development
+    workshop course. I'm the programmer on the player-facing systems: movement and dash, combat AI, and ability
+    switching.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <div class="hero-media">
+      <video controls preload="metadata" poster="dof-media/dof-trailer-poster.jpg">
+        <source src="dof-media/dof-trailer.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="media-caption">Raw gameplay, edited together: main menu and tutorial, the first hallway encounter, an
+    arena run that ends in death, the arena cleared on a later attempt, and the boss encounter.</p>
+
+    <div class="context-grid">
+      <div class="context-item"><div class="label">Engine</div><div class="value">Unreal Engine 5 (Blueprint)</div></div>
+      <div class="context-item"><div class="label">Team</div><div class="value">Fated Agents (9 people)</div></div>
+      <div class="context-item"><div class="label">Duration</div><div class="value">Sept 2026 – Present</div></div>
+      <div class="context-item"><div class="label">My Role</div><div class="value">Programmer</div></div>
+    </div>
+
+    <div class="narrative">
+      <h2>Project Overview</h2>
+      <div class="narrative-block">
+        <p>Deserter of Fate is a combo-driven melee action game built by a 9-person student team. The design calls
+        for fast, animation-heavy combat, a pair of swappable "handcuff" abilities equipped one per hand, lock-on
+        targeting, and a full traversal kit on top. The team went with a Blueprint-only architecture rather than
+        hand-written C++, a call I made early on to fit the team's scope and iteration speed. I didn't touch the UI
+        or the save system; everything below is gameplay and enemy AI I built myself.</p>
+      </div>
+
+      <h2>My Contributions</h2>
+      <div class="narrative-block">
+
+        <div class="contrib-item">
+          <h3>Movement &amp; the dash system</h3>
+          <p>I built a dedicated Enhanced Input setup with separate Input Actions per device, since keyboard and
+          gamepad need genuinely different logic. Running has two speed models (gamepad scales with stick
+          magnitude, keyboard ramps up over a 1.5s hold), jump/double jump use the character's jump count, and the
+          dodge roll runs on a Timeline-driven velocity curve for precise control.</p>
+          <p>The dash needed two different implementations. On keyboard there are three Input Actions
+          (<code>IA_ForwardDash</code>, <code>IA_LeftDash</code>, <code>IA_RightDash</code>), each firing a shared
+          <code>Do Dash</code> event with its own direction vector and montage. On gamepad, a single
+          <code>IA_Dash</code> works out its own direction from the stick (or steps relative to a locked-on target
+          via a dot-product check) instead of needing three buttons. A shared gate also limits the player to one
+          air dash per jump, reset on landing.</p>
+          <div class="media-pair">
+            <figure>
+              <img src="dof-media/bp-keyboard-dash.jpg" alt="Blueprint graph for the keyboard dash: DoDash custom event, Can Dash / Is Falling / Has Air Dashed branches, and the EnhancedInputAction nodes for IA_ForwardDash and IA_LeftDash feeding Do Dash with a direction vector.">
+              <figcaption>The shared <code>Do Dash</code> event and two of the three keyboard dash directions
+              feeding it.</figcaption>
+            </figure>
+            <figure>
+              <img src="dof-media/bp-controller-dash.jpg" alt="Blueprint graph for the gamepad dash: a single IA_Dash action that computes direction from the last movement input vector or a lock-on target.">
+              <figcaption>The gamepad version: one action that computes its own direction instead of needing three
+              buttons.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="contrib-item">
+          <h3>Combat AI</h3>
+          <p>Enemies run on Behavior Trees. <code>BT_Undead</code> (the hallway/arena enemy) chases into range,
+          circles, or attacks, occasionally breaking off into a retreat instead of attacking every time.
+          <code>BT_UshiHito</code> (the boss) is built around three range bands rather than one loop: close range
+          cycles between three melee patterns, mid range can open into a shock burst, and far range can trigger a
+          telegraphed electric dash, a buildup window the player can react to before a long, fast lunge.</p>
+          <div class="media-pair">
+            <figure>
+              <img src="dof-media/bp-bt-undead.jpg" alt="Behavior tree for BT_Undead showing the Brain selector with BackOff, Fight, Move To and Wait branches, and the AttackRun sequence with BTT_AttackCombo, BTT_Retreat and BTT_Circle.">
+              <figcaption>BT_Undead: chase, circle (900 radius), or attack (40% jab / 40% one-two) at 200 range.</figcaption>
+            </figure>
+            <figure>
+              <img src="dof-media/bp-bt-ushihito.jpg" alt="Behavior tree for BT_UshiHito showing range-band selectors for Reposition, Melee (with three Pick Attack patterns), Shock Bursts, and Electric Dash, plus Sidestep and Circle/Chase fallbacks.">
+              <figcaption>BT_UshiHito: close (&lt;390) / mid (&lt;1150) / far range bands, each with its own
+              telegraphed attack.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="contrib-item">
+          <h3>Weapon ("handcuff") switching</h3>
+          <p>Each hand carries a swappable ability, and the selection UI needed a live preview rather than a flat
+          icon. <code>BP_CuffPreview</code> sets up a Scene Capture Component on the cuff mesh, spins it with a
+          Rotating Movement component, and swaps its material through a <em>Select</em> node keyed on cuff type
+          (green glow for Slash, yellow for Lightning), so each ability reads at a glance by its own color.</p>
+          <div class="inline-media">
+            <img src="dof-media/bp-cuffpreview.jpg" alt="Blueprint graph for BP_CuffPreview: BeginPlay sets up a Scene Capture Component 2D on the cuff mesh and a Rotating Movement component, then calls Show Cuff; a ShowCuff custom event sets the cuff mesh's material via a Select node choosing between a green Slash material and a yellow Lightning material.">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="reflection">
+      <h2>Reflection</h2>
+      <p>Choosing Blueprint-only meant trading some performance headroom for faster iteration across a small team,
+      the right call here, but one I had to argue for rather than assume. Building two dash implementations taught
+      me that "the same move" can need different logic per input device: a button-driven dash fits keyboard, but a
+      gamepad's stick already carries a direction, so forcing it through the same model would fight the hardware.
+      Writing the boss around range bands rather than a bigger version of the regular enemy's loop also taught me
+      that harder doesn't have to mean faster or tankier, a telegraphed attack can be genuinely dangerous and still
+      feel fair.</p>
+    </div>
+
+    <div class="project-nav-footer">
+      <a href="auto-bot.html">← Job Application Auto-Bot</a>
+      <a href="alien-apartments.html">Alien Apartments →</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
