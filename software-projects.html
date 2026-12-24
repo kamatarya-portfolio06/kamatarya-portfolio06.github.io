@@ -20,7 +20,14 @@
     </a>
     <ul>
       <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#projects">Featured Projects</a></li>
+      <li class="has-menu">
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="featured-menu">Featured Projects <span class="caret" aria-hidden="true"></span></button>
+        <ul id="featured-menu" class="menu">
+          <li><a href="auto-bot.html">Job Application Auto-Bot</a></li>
+          <li><a href="deserter-of-fate.html">Deserter of Fate</a></li>
+          <li><a href="alien-apartments.html">Alien Apartments</a></li>
+        </ul>
+      </li>
       <li class="has-menu">
         <button type="button" class="menu-button active" aria-expanded="false" aria-controls="works-menu">Additional Works <span class="caret" aria-hidden="true"></span></button>
         <ul id="works-menu" class="menu">
